@@ -72,9 +72,15 @@ class _HomePageState extends State<HomePage> {
                         child: ListTile(
                           title: Text(
                             todo.title,
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
                           ),
-                          subtitle: Text(_formatDate(todo.time)),
+                          subtitle: Text(
+                            _formatDate(todo.time),
+                            style: TextStyle(color: Colors.white),
+                          ),
                           trailing: IconButton(
                             icon: Icon(Icons.delete, color: Colors.red),
                             onPressed: () => _deleteTodo(todo.id),

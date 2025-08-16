@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:forui/forui.dart';
 import 'package:todo_desktop/database/app_database.dart';
 import 'package:todo_desktop/screens/home_page.dart';
 
@@ -33,6 +34,8 @@ class MyApp extends StatelessWidget {
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
       ),
+      builder: (context, child) =>
+          FTheme(data: FThemes.zinc.dark, child: child!),
       home: HomePage(db: db),
     );
   }

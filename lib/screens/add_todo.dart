@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:todo_desktop/service/notification_service.dart';
 import '../database/app_database.dart';
+// thêm dòng này
 
 class AddTodoPage extends StatefulWidget {
   final AppDatabase db;
@@ -41,8 +43,22 @@ class _AddTodoPageState extends State<AddTodoPage> {
       pickedTime.minute,
     );
 
-    await widget.db.todoDao.insertTodo(titleController.text, finalDateTime);
-    Navigator.pop(context); // Go back to the list page
+    // 1. Lưu vào database
+    final todoId = await widget.db.todoDao.insertTodo(
+      titleController.text,
+      finalDateTime,
+    );
+
+    // 2. Đặt thông báo
+    await NotificationService.scheduleNotification(
+      id: todoId, // dùng id trong DB để tránh trùng
+      title: "Todo Reminder",
+      body: titleController.text,
+      scheduledDate: finalDateTime,
+    );
+
+    // 3. Quay lại danh sách
+    Navigator.pop(context);
   }
 
   @override
